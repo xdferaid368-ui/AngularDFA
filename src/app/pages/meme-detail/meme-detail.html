@@ -1,0 +1,17 @@
+<div *ngIf="cargando" class="alert alert-info mt-4">
+  Cargando meme...
+</div>
+
+<div *ngIf="!cargando && meme" class="text-center mt-4">
+  <h2 class="mb-4">{{ meme.name }}</h2>
+  <img [src]="meme.url" [alt]="meme.name" class="img-fluid rounded shadow-sm">
+  <div class="mt-3">
+    <a [href]="meme.postLink" target="_blank" class="btn btn-primary">
+      Ver en Reddit
+    </a>
+  </div>
+</div>
+
+<div *ngIf="!cargando && !meme" class="alert alert-danger mt-4">
+  Meme no encontrado 😢
+</div>

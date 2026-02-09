@@ -1,0 +1,31 @@
+<h2 class="mb-4">❤️ Tus memes favoritos</h2>
+
+<div *ngIf="memes.length === 0" class="alert alert-info">
+  No tienes memes favoritos todavía 😢
+</div>
+
+<div class="row" *ngIf="memes.length > 0">
+  <div class="col-md-4 mb-4" *ngFor="let meme of memes">
+    <div class="card h-100 shadow-sm">
+      <img [src]="meme.url" class="card-img-top" [alt]="meme.title">
+      <div class="card-body">
+        <h5 class="card-title">{{ meme.title }}</h5>
+        <div class="d-flex gap-2">
+          <a
+            class="btn btn-primary flex-grow-1"
+            [href]="meme.postLink"
+            target="_blank"
+          >
+            Ver en Reddit
+          </a>
+          <button
+            class="btn btn-danger"
+            (click)="removeFavorite(meme)"
+          >
+            Eliminar ❤️
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="container mt-5">
+  <h2 class="mb-4">✉ Contacta con nosotros</h2>
+
+  <form [formGroup]="contactoForm" (ngSubmit)="submit()">
+
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" formControlName="nombre">
+      <div *ngIf="contactoForm.get('nombre')?.touched && contactoForm.get('nombre')?.invalid" class="text-danger">
+        Nombre requerido (mínimo 3 caracteres)
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" formControlName="email">
+      <div *ngIf="contactoForm.get('email')?.touched && contactoForm.get('email')?.invalid" class="text-danger">
+        Email válido requerido
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Asunto</label>
+      <input type="text" class="form-control" formControlName="asunto">
+      <div *ngIf="contactoForm.get('asunto')?.touched && contactoForm.get('asunto')?.invalid" class="text-danger">
+        Asunto requerido
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Mensaje</label>
+      <textarea class="form-control" formControlName="mensaje" rows="5"></textarea>
+      <div *ngIf="contactoForm.get('mensaje')?.touched && contactoForm.get('mensaje')?.invalid" class="text-danger">
+        Mensaje requerido (mínimo 10 caracteres)
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Enviar</button>
+
+    <div *ngIf="enviado" class="alert alert-success mt-3">
+      ✅ Formulario enviado correctamente (simulado)
+    </div>
+
+  </form>
+</div>

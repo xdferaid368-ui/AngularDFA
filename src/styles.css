@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+/* Que el body y html ocupen toda la pantalla */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Contenedor principal que envuelve navbar + contenido + footer */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Altura mínima 100% de la ventana */
+}
+
+/* Contenido principal flexible */
+.main-content {
+  flex: 1; /* Ocupa todo el espacio disponible */
+}
+
+/* Footer fijo al final */
+footer {
+  background-color: #343a40; /* mismo que navbar-dark bg-dark */
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}

@@ -1,0 +1,33 @@
+<div class="row" *ngIf="!cargando && !error">
+  <div class="col-md-4 mb-4" *ngFor="let meme of memes">
+    <div class="card h-100 shadow-sm">
+      <img
+  [src]="meme.url"
+  class="card-img-top"
+  [alt]="meme.title"
+  [routerLink]="['/memes', meme.id]"
+  style="cursor: pointer;"
+>
+
+      <div class="card-body">
+        <h5 class="card-title">{{ meme.title }}</h5>
+        <div class="d-flex gap-2">
+          <a
+            class="btn btn-primary flex-grow-1"
+            [href]="meme.postLink"
+            target="_blank"
+          >
+            Ver en Reddit
+          </a>
+          <button
+            class="btn"
+            [ngClass]="isFavorite(meme) ? 'btn-danger' : 'btn-outline-secondary'"
+            (click)="toggleFavorite(meme)"
+          >
+            ❤️
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
