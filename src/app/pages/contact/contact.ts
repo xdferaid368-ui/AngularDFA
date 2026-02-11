@@ -1,63 +1,38 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import emailjs from '@emailjs/browser';
+import { Component } from '@angular/core';
+import emailjs from 'emailjs-com';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { NgForm } from '@angular/forms';
 
 @Component({
-  selector: 'app-contact',
+  selector: 'app-contacto',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './contact.html',
-  styleUrls: ['./contact.css']
+  styleUrls: ['./contact.css'],
 })
-export class Contact implements OnInit {
+export class Contact {
 
-  contactoForm: FormGroup;
-  enviado = false;
-  enviando = false; // para deshabilitar el botón mientras envía
-
-  constructor(private fb: FormBuilder) {
-    this.contactoForm = this.fb.group({
-      nombre: ['', [Validators.required, Validators.minLength(3)]],
-      email: ['', [Validators.required, Validators.email]],
-      asunto: ['', Validators.required],
-      mensaje: ['', [Validators.required, Validators.minLength(10)]]
-    });
-  }
-
-  ngOnInit(): void {}
-
-  submit() {
-    if (this.contactoForm.invalid) {
-      this.contactoForm.markAllAsTouched();
-      return;
+  sendEmail(form: NgForm) {
+    if (form.valid) {
+      emailjs.send(
+        'service_syq0wpp',    
+        'template_rzvrwak',   
+        form.value,           
+        '-qvAXHT-a42385Vhz'   
+      ).then(
+        (result) => {
+          console.log('Correo enviado:', result.text);
+          alert('¡Correo enviado con éxito!');
+          form.reset();
+        },
+        (error) => {
+          console.error('Error al enviar correo:', error.text);
+          alert('Error al enviar el correo.');
+        }
+      );
+    } else {
+      alert('Por favor, completa todos los campos correctamente.');
     }
-
-    this.enviando = true;
-
-    const templateParams = {
-      from_name: this.contactoForm.value.nombre,
-      from_email: this.contactoForm.value.email,
-      subject: this.contactoForm.value.asunto,
-      message: this.contactoForm.value.mensaje
-    };
-
-    emailjs.send(
-      'service_syq0wpp',   // tu service ID EmailJS
-      'template_rzvrwak',  // tu template ID EmailJS
-      templateParams,
-      '-qvAXHT-a42385Vhz' // tu public key EmailJS
-    ).then(
-      (response) => {
-        console.log('Correo enviado!', response.status, response.text);
-        this.enviado = true;
-        this.contactoForm.reset();
-        this.enviando = false;
-      },
-      (error) => {
-        console.error('Error al enviar correo:', error);
-        this.enviando = false;
-      }
-    );
   }
 }
