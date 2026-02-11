@@ -1,16 +1,21 @@
-<div class="row" *ngIf="!cargando && !error">
+<h2 class="mb-4">📸 Lista de Memes</h2>
+
+<div *ngIf="cargando" class="alert alert-info">
+  Cargando memes...
+</div>
+
+<div *ngIf="!cargando && !error" class="row">
   <div class="col-md-4 mb-4" *ngFor="let meme of memes">
     <div class="card h-100 shadow-sm">
       <img
-  [src]="meme.url"
-  class="card-img-top"
-  [alt]="meme.title"
-  [routerLink]="['/memes', meme.id]"
-  style="cursor: pointer;"
->
-
+        [src]="meme.url"
+        class="card-img-top"
+        [alt]="meme.name"
+        (click)="openMeme(meme)"
+        style="cursor: pointer;"
+      >
       <div class="card-body">
-        <h5 class="card-title">{{ meme.title }}</h5>
+        <h5 class="card-title">{{ meme.name }}</h5>
         <div class="d-flex gap-2">
           <a
             class="btn btn-primary flex-grow-1"
@@ -29,5 +34,18 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<div *ngIf="!cargando && error" class="alert alert-danger">
+  Error al cargar los memes 😢
+</div>
+
+<!-- Overlay del meme -->
+<div *ngIf="selectedMeme" class="meme-overlay">
+  <div class="meme-container">
+    <h2>{{ selectedMeme.name }}</h2>
+    <img [src]="selectedMeme.url" [alt]="selectedMeme.name" class="img-fluid rounded shadow-sm">
+    <button class="btn btn-secondary mt-3" (click)="closeMeme()">Cerrar</button>
   </div>
 </div>

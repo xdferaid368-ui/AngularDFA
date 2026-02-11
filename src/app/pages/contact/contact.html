@@ -35,10 +35,12 @@
       </div>
     </div>
 
-    <button class="btn btn-primary" type="submit">Enviar</button>
+    <button class="btn btn-primary" type="submit" [disabled]="enviando">
+      {{ enviando ? 'Enviando...' : 'Enviar' }}
+    </button>
 
     <div *ngIf="enviado" class="alert alert-success mt-3">
-      ✅ Formulario enviado correctamente (simulado)
+      ✅ Formulario enviado correctamente
     </div>
 
   </form>

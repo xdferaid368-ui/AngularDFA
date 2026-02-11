@@ -1,4 +1,61 @@
-.card img {
-  height: 250px;
+/* memes.css */
+
+/* Cards uniformes */
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-top {
   object-fit: cover;
+  width: 100%;
+  height: 200px; /* altura uniforme para todas las imágenes */
+}
+
+.card-body {
+  flex: 1; /* fuerza al body a ocupar el resto */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Overlay del meme */
+.meme-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.meme-container {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  max-width: 90%;
+  max-height: 90%;
+  overflow: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.meme-container img {
+  max-width: 100%;
+  max-height: 70vh; /* limita la altura del meme en la pantalla */
+  object-fit: contain;
+}
+
+.meme-container button {
+  margin-top: 1rem;
+  align-self: center; /* centra el botón debajo del meme */
 }

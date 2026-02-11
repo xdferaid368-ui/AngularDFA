@@ -7,13 +7,18 @@ import { Observable, map } from 'rxjs';
 })
 export class MemesService {
 
-  private apiUrl = 'https://meme-api.com/gimme/20'; // 20 memes aleatorios
+  private apiUrl = 'https://api.imgflip.com/get_memes';
 
   constructor(private http: HttpClient) {}
 
   getMemes(): Observable<any[]> {
     return this.http.get<any>(this.apiUrl).pipe(
-      map(response => response.memes) // la API devuelve un array dentro de response.memes
+map(response => response.data.memes.map((m: any) => ({
+  id: m.id,
+  name: m.name,
+  url: m.url,
+  postLink: `https://imgflip.com/meme/${m.id}`
+})))
     );
   }
 }

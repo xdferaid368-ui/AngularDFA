@@ -21,16 +21,16 @@ export class MemeDetail implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id')); 
+    const id = this.route.snapshot.paramMap.get('id'); // id es string
+this.memesService.getMemes().subscribe({
+  next: (memes) => {
+    this.meme = memes.find(m => m.id === id); // comparar string con string
+    this.cargando = false;
+  },
+  error: () => {
+    this.cargando = false;
+  }
+});
 
-    this.memesService.getMemes().subscribe({
-      next: (memes) => {
-        this.meme = memes.find(m => m.id === id); 
-        this.cargando = false;
-      },
-      error: () => {
-        this.cargando = false;
-      }
-    });
   }
 }

@@ -7,8 +7,17 @@ import { MemeDetail } from './pages/meme-detail/meme-detail';
 
 export const routes: Routes = [
   { path: '', component: Home },
+
   { path: 'memes', component: Memes },
-  { path: 'memes/:id', component: MemeDetail },
+
+  { 
+    path: 'memes/:id',
+    component: MemeDetail,
+    data: { renderMode: 'client' }
+  },
+
   { path: 'favoritos', component: Favorites },
   { path: 'contacto', component: Contact },
+
+  { path: '**', redirectTo: '' }
 ];
