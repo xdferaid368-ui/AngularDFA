@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MemesService } from '../../services/memes';
 import { FavoritesService } from '../../services/favorites';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-memes',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './memes.html',
   styleUrls: ['./memes.css']
 })
@@ -16,7 +17,7 @@ export class Memes implements OnInit {
   cargando = true;
   error = false;
 
-  // Nuevo: meme seleccionado para overlay
+  // Meme seleccionado para overlay
   selectedMeme: any | null = null;
 
   constructor(
@@ -50,12 +51,12 @@ export class Memes implements OnInit {
     return this.favoritesService.isFavorite(meme);
   }
 
-  // NUEVO: abrir overlay
+  // Abrir overlay
   openMeme(meme: any) {
     this.selectedMeme = meme;
   }
 
-  // NUEVO: cerrar overlay
+  // Cerrar overlay
   closeMeme() {
     this.selectedMeme = null;
   }

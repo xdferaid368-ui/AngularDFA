@@ -7,16 +7,18 @@
 <div *ngIf="!cargando && !error" class="row">
   <div class="col-md-4 mb-4" *ngFor="let meme of memes">
     <div class="card h-100 shadow-sm">
-      <img
-        [src]="meme.url"
-        class="card-img-top"
-        [alt]="meme.name"
-        (click)="openMeme(meme)"
-        style="cursor: pointer;"
-      >
-      <div class="card-body">
+      <div class="card-img-wrapper">
+        <img
+          [src]="meme.url"
+          class="card-img-top"
+          [alt]="meme.name"
+          (click)="openMeme(meme)"
+          style="cursor: pointer;"
+        >
+      </div>
+      <div class="card-body d-flex flex-column">
         <h5 class="card-title">{{ meme.name }}</h5>
-        <div class="d-flex gap-2">
+        <div class="mt-auto d-flex gap-2">
           <a
             class="btn btn-primary flex-grow-1"
             [href]="meme.postLink"
@@ -44,8 +46,8 @@
 <!-- Overlay del meme -->
 <div *ngIf="selectedMeme" class="meme-overlay">
   <div class="meme-container">
-    <h2>{{ selectedMeme.name }}</h2>
-    <img [src]="selectedMeme.url" [alt]="selectedMeme.name" class="img-fluid rounded shadow-sm">
-    <button class="btn btn-secondary mt-3" (click)="closeMeme()">Cerrar</button>
+    <h2 class="mb-3">{{ selectedMeme.name }}</h2>
+    <img [src]="selectedMeme.url" [alt]="selectedMeme.name" class="img-fluid rounded shadow-sm mb-3">
+    <button class="btn btn-secondary w-100" (click)="closeMeme()">Cerrar</button>
   </div>
 </div>

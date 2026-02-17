@@ -6,7 +6,6 @@ import { Injectable } from '@angular/core';
 export class FavoritesService {
 
   private storageKey = 'favoritos';
-
   constructor() {}
   getFavorites(): any[] {
     const favs = localStorage.getItem(this.storageKey);
