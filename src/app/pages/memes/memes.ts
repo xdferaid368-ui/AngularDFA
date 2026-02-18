@@ -1,23 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms'; // <-- IMPORTAR FormsModule
+import { RouterModule } from '@angular/router'; 
 import { MemesService } from '../../services/memes';
 import { FavoritesService } from '../../services/favorites';
-import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-memes',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule], // <-- AÑADIR FormsModule
   templateUrl: './memes.html',
   styleUrls: ['./memes.css']
 })
 export class Memes implements OnInit {
-
   memes: any[] = [];
+  memesFiltrados: any[] = [];
+  filtroNombre = '';
+  orden = 'nombreAsc';
   cargando = true;
   error = false;
 
-  // Meme seleccionado para overlay
   selectedMeme: any | null = null;
 
   constructor(
@@ -29,6 +31,7 @@ export class Memes implements OnInit {
     this.memesService.getMemes().subscribe({
       next: (data) => {
         this.memes = data;
+        this.aplicarFiltros();
         this.cargando = false;
       },
       error: (err) => {
@@ -37,6 +40,18 @@ export class Memes implements OnInit {
         this.error = true;
       }
     });
+  }
+
+  aplicarFiltros() {
+    this.memesFiltrados = this.memes.filter(m =>
+      m.name.toLowerCase().includes(this.filtroNombre.toLowerCase())
+    );
+
+    if (this.orden === 'nombreAsc') {
+      this.memesFiltrados.sort((a, b) => a.name.localeCompare(b.name));
+    } else {
+      this.memesFiltrados.sort((a, b) => b.name.localeCompare(a.name));
+    }
   }
 
   toggleFavorite(meme: any) {
@@ -51,12 +66,10 @@ export class Memes implements OnInit {
     return this.favoritesService.isFavorite(meme);
   }
 
-  // Abrir overlay
   openMeme(meme: any) {
     this.selectedMeme = meme;
   }
 
-  // Cerrar overlay
   closeMeme() {
     this.selectedMeme = null;
   }

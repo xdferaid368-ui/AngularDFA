@@ -21,17 +21,19 @@ export class MemeDetail implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Usamos subscribe para capturar cambios en el parámetro :id
+    // Escucha cambios en la URL
     this.route.params.subscribe(params => {
       const id = params['id'];
-
       this.cargando = true;
-      this.memesService.getMemes().subscribe({
-        next: (memes) => {
-          this.meme = memes.find((m: any) => m.id === id);
+
+      // Obtenemos el meme por ID usando el método del servicio
+      this.memesService.getMemeById(id).subscribe({
+        next: (meme) => {
+          this.meme = meme;
           this.cargando = false;
         },
-        error: () => {
+        error: (err) => {
+          console.error('Error al cargar meme:', err);
           this.cargando = false;
         }
       });

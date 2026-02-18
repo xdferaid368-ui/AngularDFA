@@ -1,23 +1,41 @@
-<h2 class="mb-4">📸 Lista de Memes</h2>
+<h2 class="mb-4 text-center">📸 Lista de Memes</h2>
 
-<div *ngIf="cargando" class="alert alert-info">
+<div class="row mb-3 g-3 align-items-center">
+  <div class="col-md-6">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Buscar meme por nombre..."
+      [(ngModel)]="filtroNombre"
+      (input)="aplicarFiltros()"
+    >
+  </div>
+  <div class="col-md-6">
+    <select class="form-select" [(ngModel)]="orden" (change)="aplicarFiltros()">
+      <option value="nombreAsc">Nombre A → Z</option>
+      <option value="nombreDesc">Nombre Z → A</option>
+    </select>
+  </div>
+</div>
+
+<div *ngIf="cargando" class="alert alert-info text-center">
   Cargando memes...
 </div>
 
-<div *ngIf="!cargando && !error" class="row">
-  <div class="col-md-4 mb-4" *ngFor="let meme of memes">
-    <div class="card h-100 shadow-sm">
+<div *ngIf="!cargando && !error" class="row g-4">
+  <div class="col-md-4" *ngFor="let meme of memesFiltrados">
+    <div class="card shadow-sm h-100 meme-card">
       <div class="card-img-wrapper">
         <img
           [src]="meme.url"
-          class="card-img-top"
           [alt]="meme.name"
           (click)="openMeme(meme)"
+          class="card-img-top"
           style="cursor: pointer;"
         >
       </div>
       <div class="card-body d-flex flex-column">
-        <h5 class="card-title">{{ meme.name }}</h5>
+        <h5 class="card-title text-truncate">{{ meme.name }}</h5>
         <div class="mt-auto d-flex gap-2">
           <a
             class="btn btn-primary flex-grow-1"
@@ -39,7 +57,7 @@
   </div>
 </div>
 
-<div *ngIf="!cargando && error" class="alert alert-danger">
+<div *ngIf="!cargando && error" class="alert alert-danger text-center">
   Error al cargar los memes 😢
 </div>
 
@@ -48,6 +66,9 @@
   <div class="meme-container">
     <h2 class="mb-3">{{ selectedMeme.name }}</h2>
     <img [src]="selectedMeme.url" [alt]="selectedMeme.name" class="img-fluid rounded shadow-sm mb-3">
-    <button class="btn btn-secondary w-100" (click)="closeMeme()">Cerrar</button>
+    <div class="d-flex justify-content-center gap-2">
+      <button class="btn btn-secondary" (click)="closeMeme()">Cerrar</button>
+      <a [routerLink]="['/memes', selectedMeme.id]" class="btn btn-primary">Ver detalle</a>
+    </div>
   </div>
 </div>
